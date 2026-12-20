@@ -14,14 +14,23 @@ concurrency:
 
 jobs:
   swift-package:
-    if: hashFiles('Package.swift') != ''
     runs-on: macos-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+      - name: Check that a release added Package.swift
+        id: released
+        run: |
+          if [ -f Package.swift ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No Package.swift until the first release" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Resolve VinKit and verify the xcframework checksum
+        if: steps.released.outputs.available == 'true'
         working-directory: ci/Consumer
         run: xcodebuild -resolvePackageDependencies -scheme Consumer
       - name: Build the README examples against VinKit
+        if: steps.released.outputs.available == 'true'
         working-directory: ci/Consumer
         run: xcodebuild build -scheme Consumer -destination 'generic/platform=iOS' -quiet
