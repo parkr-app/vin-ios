@@ -11,6 +11,6 @@ let package = Package(
     .package(path: "../.."),
   ],
   targets: [
-    .target(name: "Consumer", dependencies: [.product(name: "VinKit", package: "vin-ios")]),
+    .target(name: "Consumer", dependencies: [.product(name: "VinKit", package: "vin-ios"), .product(name: "VinDatabase", package: "vin-ios")]),
   ]
 )

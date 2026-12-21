@@ -37,6 +37,11 @@ func configure(_ camera: VinCameraView) {
   camera.overlayStyle = style
 }
 
+func databaseExample() {
+  let details = Vin.decode("1HGCM82633A004352")?.details
+  print(details?.model ?? "", details?.trim ?? "")
+}
+
 func decodeExamples() {
   if let info = Vin.decode("WVWZZZ1KZ8W123456") {
     print(info.make ?? "", info.country ?? "", info.modelYears)

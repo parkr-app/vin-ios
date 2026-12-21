@@ -72,6 +72,19 @@ Vin.find(inText: "VIN: WVW ZZZ 1K Z8W 123456")
 
 Model year: position 10 repeats every 30 years. VinKit picks the cycle from position 7 for North American VINs and for VINs with a valid check digit; otherwise `modelYears` lists every possible year, newest first.
 
+## Offline vehicle database (PRO)
+
+Without it, decoding gives the make, country, model year and plant code. The optional database, about 1.9 MB, adds a `details` object with the model, series, trim, body, engine, fuel, transmission, drive and factory. It is read by the native SDK and never goes online. It covers vehicles sold in the US, of every type; for other vehicles `details` is missing. PRO feature: it needs a license key in release builds.
+
+Add the `VinDatabase` product of this package to your app target. VinKit finds it by itself:
+
+```swift
+let details = Vin.decode("1HGCM82633A004352")?.details
+print(details?.model ?? "", details?.trim ?? "")
+```
+
+To keep the file somewhere else, call `Vin.useDatabase(at: url)`.
+
 ## Photos (PRO)
 
 ```swift
