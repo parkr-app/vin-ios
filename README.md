@@ -52,7 +52,7 @@ final class ScannerViewController: UIViewController {
 
 `onVin` fires once per VIN when several reads agree; the same VIN is reported again only after it has been out of view for 3 seconds. Each `VinResult` has `vin`, `source` (`.text` or `.barcode`), `checksumValid`, the decoded `info`, and for camera results `box` (fractions of the upright frame) and `frameSize`.
 
-`VinCameraView` properties: `isActive`, `scansText`, `scansBarcodes`, `showFps`, `mockImage` (an image to scan instead of the camera, for the simulator), and the PRO properties `zoom`, `torch`, `throttle` (minimum milliseconds between scanned frames, 0 by default: as fast as the device allows), `region` and `overlayStyle`. Turning off `showOverlay` or `showRegion` is PRO.
+`VinCameraView` properties: `isActive`, `scansText`, `scansBarcodes`, `showFps`, `mockImage` (an image to scan instead of the camera, for the simulator), and the PRO properties `zoom`, `torch`, `throttle` (minimum milliseconds between `onVin` calls, 100 by default; scanning and boxes are not slowed), `region` and `overlayStyle`. Turning off `showOverlay` or `showRegion` is PRO.
 
 ```swift
 camera.zoom = 2
