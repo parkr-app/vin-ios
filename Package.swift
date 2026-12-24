@@ -11,8 +11,8 @@ let package = Package(
   targets: [
     .binaryTarget(
       name: "VinKit",
-      url: "https://github.com/parkr-app/vin-ios/releases/download/0.1.0/VinKit-0.1.0.xcframework.zip",
-      checksum: "5db184259da42744634ce956b09c1f696212834b68713f902492321d46a57de0"
+      url: "https://github.com/parkr-app/vin-ios/releases/download/0.1.1/VinKit-0.1.1.xcframework.zip",
+      checksum: "bae4ea4e8a2bcaac29e0f07a1e12a85312716218b1ca7d46914a090e1a59d4c8"
     ),
     .target(
       name: "VinDatabase",
