@@ -2,7 +2,11 @@
 
 On-device VIN scanner and decoder for iOS apps written in Swift. Reads VINs from printed text and barcodes, checks them and decodes them offline. VinKit is the native SDK behind [react-native-vin](https://github.com/parkr-app/react-native-vin); one license key works for both.
 
-> Private preview. The first release adds `Package.swift` here, pointing at `VinKit.xcframework` on this repository's releases.
+<p align="center">
+  <img src="https://vin.parkr.app/screenshots/ios-scan-tesla.webp" width="200" alt="iPhone: a live scan reads the VIN of a 2007 Tesla through the windshield">
+  <img src="https://vin.parkr.app/screenshots/ios-details-honda.webp" width="200" alt="iPhone: a Honda VIN decoded to model, trim, engine and factory">
+</p>
+<p align="center"><sub>Tesla photo: <a href="https://www.flickr.com/photos/35828669@N00/2893147924">Spencer T.</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and sharpened. The Honda label is a sample.</sub></p>
 
 - Fully offline, runs on the device: Apple Vision for text, plus barcodes (Code 39, Code 128, Data Matrix, QR, PDF417)
 - Validates the check digit and repairs common misreads (`8`/`B`, `5`/`S`, `0`/`D`…) where the check digit allows it
@@ -11,7 +15,7 @@ On-device VIN scanner and decoder for iOS apps written in Swift. Reads VINs from
 - Live boxes over the camera preview, zoom, torch and a scan area
 - VINs in photos
 
-**The basic scanner is free, also in production.** PRO features need a license key in release builds and work without one in debug, simulator, TestFlight and ad-hoc builds. Get a key at [vin.parkr.app](https://vin.parkr.app).
+**The basic scanner is free, also in production.** PRO features need a license key in release builds and work without one in debug, simulator, TestFlight and ad-hoc builds. Get a key at [vin.parkr.app](https://vin.parkr.app/?utm_source=readme-ios).
 
 ## Installation
 
